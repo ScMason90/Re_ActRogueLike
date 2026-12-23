@@ -12,6 +12,7 @@
 #include "Re_ActRogueLike/ActionSystem/AR_ActionSystemComponent.h"
 #include "Re_ActRogueLike/ActionSystem/AR_AttributeSet.h"
 #include "Re_ActRogueLike/Core/AR_GameplayStatics.h"
+#include "Re_ActRogueLike/Re_ActLogChannels.h"
 #include "Re_ActRogueLike/Re_ActRoguelikeTypes.h"
 #include "Re_ActRogueLike/SharedGameplayTags.h"
 
@@ -97,6 +98,8 @@ void AAR_PlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInput
 
 	UEnhancedInputComponent* EnhancedInput = Cast<UEnhancedInputComponent>(PlayerInputComponent);
 	
+	EnhancedInput->BindAction(IA_TestObejct, ETriggerEvent::Triggered, this, &AAR_PlayerCharacter::TestInput);
+	
 	EnhancedInput->BindAction(IA_Move, ETriggerEvent::Triggered, this, &AAR_PlayerCharacter::Move);
 	EnhancedInput->BindAction(IA_Look, ETriggerEvent::Triggered, this, &AAR_PlayerCharacter::Look);
 	
@@ -116,6 +119,16 @@ void AAR_PlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInput
 		&ThisClass::StartAction, SharedGameplayTags::Action_FireBlackHole.GetTag());
 }
 
+void AAR_PlayerCharacter::TestInput(const FInputActionValue& InValue)
+{
+	/*MapSettings in UEditor(IMC_default;IA_TestObject); 
+	 * ↑ ~ (+X / x=1.0, y=0.0)
+	 * ↓ ~ (-X / x=-1.0, y=0.0)
+	 * ← ~ (+Y / x= 0.0, y=1.0)
+	 * → ~ (-Y / x= 0.0, y=-1.0) */
+	UE_LOG(LogInput, Warning, TEXT("\n %s: InValue = %s \n"), *AR_LOG_LOC(), *InValue.ToString());
+}
+
 void AAR_PlayerCharacter::Move(const FInputActionValue& InValue)
 {
 	FVector2D InputValue = InValue.Get<FVector2D>();
@@ -124,11 +137,11 @@ void AAR_PlayerCharacter::Move(const FInputActionValue& InValue)
 	ControlRot.Pitch = 0;
 	
 	// Move Forward/Back
-	AddMovementInput(ControlRot.Vector(), InputValue.X);
+	AddMovementInput(ControlRot.Vector(), InputValue.Y);
 	
 	// Sideways
-	FVector RightDirection = ControlRot.RotateVector(FVector::RightVector);
-	AddMovementInput(RightDirection, InputValue.Y);
+	FVector LeftDirection = ControlRot.RotateVector(FVector::LeftVector);
+	AddMovementInput(LeftDirection, InputValue.X);
 }
 
 void AAR_PlayerCharacter::Look(const FInputActionInstance& InValue)

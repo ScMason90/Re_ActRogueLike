@@ -52,6 +52,10 @@ protected:
 	
 	
 	/* ---------------------- Input Action ----------------------- */
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
+	TObjectPtr<UInputAction> IA_TestObejct;
+	
 	/* Movements */
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Input")
@@ -116,6 +120,7 @@ protected:
 	 */
 	void HandleDeath();
 	
+	void TestInput(const FInputActionValue& InValue);
 	void Move(const FInputActionValue& InValue);
 	void Look(const FInputActionInstance& InValue);
 	
