@@ -23,6 +23,14 @@ Not sure if I will build my own game based on these contents in the future
 
 **Note**: This repository is **not a direct fork**. It contains primarily my own C++ implementation, project configuration, and personal modifications/experiments.
 
+## Reference Study Time (WakaTime)
+
+This badge tracks my local time spent reading, debugging, and studying the
+upstream [ActionRoguelike](https://github.com/tomlooman/ActionRoguelike/)
+project. It does not represent contributions to the upstream repository.
+
+[![wakatime](https://wakatime.com/badge/user/6d0513f2-87dd-4bd3-a76c-f2022355582a/project/972c2e58-c78d-4523-a278-14c93cfd22df.svg)](https://wakatime.com/badge/user/6d0513f2-87dd-4bd3-a76c-f2022355582a/project/972c2e58-c78d-4523-a278-14c93cfd22df)
+
 ## Changing Plan
 
 Since August 2026 beginning, I have started to study and learn about the Lyra Sample project. I have created a new private project locally to gradually disassemble and replicate Lyra. The project is called Retrofit and it may serve as my first personal demo development. So for Re_ActRogueLike, I might not have much progress for the time being.
