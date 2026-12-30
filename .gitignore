@@ -94,3 +94,6 @@ Content/
 # Scripts 
 CleanUEproject.ps1
 CleanUEprojectLaunch.bat
+
+# Git Output
+GitOutput/

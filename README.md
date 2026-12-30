@@ -57,3 +57,10 @@ It does **not** cover:
   the Unreal Engine EULA (e.g., Epic Paragon assets).
 
 Please refer to the `LICENSE` file for the full notice.
+
+## Additional Attribution Notice
+
+Portions of the code structure and retained comments are derived from or
+follow [tomlooman/ActionRoguelike](https://github.com/tomlooman/ActionRoguelike).
+Please refer to the upstream repository and its relevant branches for their
+applicable license terms.

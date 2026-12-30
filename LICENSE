@@ -22,8 +22,9 @@ ScMason90 in this repository.
 It does NOT cover:
 
 1. The original ActionRoguelike sample project by Tom Looman
-   (<https://github.com/tomlooman/ActionRoguelike>), which is subject to
-   its own license terms.
+   (<https://github.com/tomlooman/ActionRoguelike>), including code,
+   structure, comments, and any related assets, which remains subject to
+   its own license terms and the upstream repository's notices.
 2. Any game assets (meshes, materials, textures, sounds, etc.) used in
    this project, which belong to their respective owners and are
    primarily licensed under the Unreal Engine EULA (e.g., Epic Paragon
